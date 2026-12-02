@@ -3,7 +3,10 @@ const status = document.querySelector('#status');
 const load = document.querySelector('#load');
 const rotate = document.querySelector('#rotate');
 const reset = document.querySelector('#reset');
+let requested = false;
+let ready = false;
 load.addEventListener('click', async () => {
+  requested = true;
   load.disabled = true;
   status.textContent = 'Loading 3D viewer…';
   try {
@@ -19,9 +22,11 @@ load.addEventListener('click', async () => {
   }
 });
 model.addEventListener('progress', event => {
+  if (!requested || ready) return;
   status.textContent = `Loading model… ${Math.round(event.detail.totalProgress * 100)}%`;
 });
 model.addEventListener('load', () => {
+  ready = true;
   document.querySelector('#poster').hidden = true;
   document.querySelector('#poster').style.display = 'none';
   rotate.disabled = reset.disabled = false;
