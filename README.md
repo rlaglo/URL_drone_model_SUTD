@@ -10,7 +10,7 @@ Drag the preview below to rotate the model. Scroll to zoom.
 
 **[Open the full-detail interactive model](https://rlaglo.github.io/URL_drone_model_SUTD/?v=20261202-2)** — includes internal components, auto-rotate and camera reset.
 
-This lightweight GitHub preview is simplified; small components and fine details are omitted. The full GLB remains unchanged.
+Download link: https://drive.google.com/file/d/1HIWEDSdhZW5ojR9uvyaNY-YR3e0zpi2I/view?usp=sharing
 
 ## Full-detail Model Explorer
 
