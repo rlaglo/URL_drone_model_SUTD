@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the complete URL drone assembly in an interactive 3D model viewer."><title>URL Drone — Model Explorer</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=20261202-2"></head><body>
 <header><a class="brand" href="./">URL<span> / </span>DRONE</a><span class="subtitle">Model Explorer</span><a class="repo" href="https://github.com/rlaglo/URL_drone_model_SUTD">GitHub repository ↗</a></header>
 <main><section class="stage" id="stage" aria-label="Interactive drone model">
 <div class="stage-top"><div><span class="eyebrow">FULL ASSEMBLY</span><h1>Engineered to explore.</h1><p>Inspect the details. Discover every angle.</p></div><button id="fullscreen" title="Toggle fullscreen">Fullscreen</button></div>
@@ -15,5 +15,5 @@
 <section class="panel"><h3>Exploded view</h3><label class="field" for="explode">Assembly separation <output id="explode-value">0%</output></label><input id="explode" type="range" min="0" max="100" value="0" step="1" aria-label="Assembly separation"><div class="pair"><button id="assemble">Assembled</button><button id="explode-full">Exploded</button></div><p class="note">Illustrative separation of 26 assembly groups. Internal relationships are preserved within each group; this is not a disassembly procedure.</p></section><section class="panel"><h3>Visible components</h3><div id="groups"></div><button id="show-all" class="wide">Show all components</button></section>
 <section class="panel"><h3>Inspect a part</h3><label class="field">Component<select id="parts"><option value="">Select a component…</option></select></label><div class="selected"><span id="part-name">No part selected</span></div><div class="pair"><button id="focus" disabled>Focus</button><button id="hide" disabled>Hide part</button></div><button id="clear" class="wide">Clear selection</button></section>
 <div class="panel foot"><span id="status" role="status" aria-live="polite">Preparing viewer…</span><a href="assets/1202prdct.glb" download>Download original GLB ↗</a><p>Full geometry preserved · Internal components included</p></div></aside></main>
-<script type="module" src="viewer.js"></script>
+<script type="module" src="viewer.js?v=20261202-2"></script>
 </body></html>
