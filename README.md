@@ -1,5 +1,11 @@
 # URL Drone Model
 
+<p align="center">
+  <a href="https://rlaglo.github.io/URL_drone_model_SUTD/">
+    <img src="https://img.shields.io/badge/Project_Page-URL_Drone-76B900?style=flat-square" alt="Project Page — URL Drone interactive 3D viewer" height="30">
+  </a>
+</p>
+
 Drag the preview below to rotate the model. Scroll to zoom.
 
 **[Open the full-detail interactive model](https://rlaglo.github.io/URL_drone_model_SUTD/)** — includes internal components, auto-rotate and camera reset.
