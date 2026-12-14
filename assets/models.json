@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "id": "350-lidar-cam-nuc",
+      "name": "350 Lidar Cam NUC",
+      "viewer": "assets/models/350-lidar-cam-nuc.glb",
+      "source": "assets/350_lidar_cam_NUC.glb",
+      "version": "3e36d1c6b6d0",
+      "eyebrow": "3D MODEL",
+      "headline": "350 Lidar Cam NUC",
+      "tagline": "Interactive full assembly.",
+      "description": "350 Lidar Cam NUC full-detail model."
+    },
+    {
+      "id": "350-lidar-cam-nx",
+      "name": "350 Lidar Cam NX",
+      "viewer": "assets/models/350-lidar-cam-nx.glb",
+      "source": "assets/350_lidar_cam_NX.glb",
+      "version": "a5dd6fdcec0d",
+      "eyebrow": "3D MODEL",
+      "headline": "350 Lidar Cam NX",
+      "tagline": "Interactive full assembly.",
+      "description": "350 Lidar Cam NX full-detail model."
+    }
+  ]
+}

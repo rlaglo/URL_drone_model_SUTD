@@ -1,42 +1,61 @@
-# URL Drone Model
+# URL Drone Model Collection
 
 <p align="center">
-  <a href="https://rlaglo.github.io/URL_drone_model_SUTD/?v=20261202-2">
-    <img src="https://img.shields.io/badge/Project_Page-URL_Drone-76B900?style=flat-square" alt="Project Page — URL Drone interactive 3D viewer" height="30">
+  <a href="https://rlaglo.github.io/URL_drone_model_SUTD/">
+    <img src="https://img.shields.io/badge/Project_Page-3D_Model_Explorer-76B900?style=flat-square" alt="Project Page — interactive 3D model explorer" height="30">
   </a>
 </p>
 
-Drag the preview below to rotate the model. Scroll to zoom.
+**[Open the interactive model collection](https://rlaglo.github.io/URL_drone_model_SUTD/)**
 
-**[Open the full-detail interactive model](https://rlaglo.github.io/URL_drone_model_SUTD/?v=20261202-2)** — includes internal components, auto-rotate and camera reset.
+The GitHub Pages viewer supports multiple GLB models. Choose a model in the page UI, then orbit, zoom, inspect parts, hide component groups or use the illustrative exploded view.
 
-Download link: https://drive.google.com/file/d/1HIWEDSdhZW5ojR9uvyaNY-YR3e0zpi2I/view?usp=sharing
+## Add or replace models
 
-## Full-detail Model Explorer
+1. Put every original GLB directly in `assets/`:
 
-[Open Model Explorer](https://rlaglo.github.io/URL_drone_model_SUTD/?v=20261202-2)
+   ```text
+   assets/
+   ├── A.glb
+   ├── B.glb
+   └── C.glb
+   ```
 
-- Full geometry: 300 parts, 379,381 triangles, including internal components.
-- Orbit, zoom, pan, camera presets, fullscreen and auto-rotation.
-- Click or select a part to highlight, focus or hide it.
-- Show/hide component categories, inspect wireframe, change background and palette.
-- Exploded view separates 26 original assembly groups with a slider. Internal relationships within each group are retained. It is an illustrative structural view, not a real disassembly sequence.
-- Studio colors are illustrative. Original CAD color can be selected. Rotor discs are the original CAD geometry and can be transparent, opaque or hidden.
+2. Run one command from the repository root:
 
-## Updating the model
+   ```bat
+   node scripts\optimize-model.mjs
+   ```
 
-1. Replace `assets/1202prdct.glb` with a new GLB.
-2. Run `node scripts/optimize-model.mjs` to regenerate `assets/viewer.glb`.
-3. Commit both files and push to `main`; GitHub Pages deploys automatically.
+3. The script automatically creates:
 
-The optimizer consolidates triangle primitives within each mesh while preserving vertex positions, normals, indices and the scene hierarchy. It is designed for this model's untextured, single-material GLB; other formats or multi-material models need an updated converter. The README's simplified STL preview needs separate regeneration when geometry changes. Assembly grouping and counts in the UI should also be reviewed for replacement models.
+   ```text
+   assets/
+   ├── models/
+   │   ├── a.glb
+   │   ├── b.glb
+   │   └── c.glb
+   └── models.json
+   ```
+
+4. Commit and push:
+
+   ```bat
+   git add assets index.html style.css viewer.js scripts README.md
+   git commit -m "Update model collection"
+   git push origin main
+   ```
+
+The file name becomes the model name shown in the selector. Generated output hashes are written to `models.json`, so replacing a GLB automatically changes its cache version. Custom text previously added to a matching model entry is preserved. Generated files no longer referenced by the catalog are left in `assets/models/` and may be removed manually after checking.
+
+The first source filename alphabetically is the default model. A model can also be opened directly with `?model=a`.
 
 ## Files
 
-- `index.html`, `style.css`, `viewer.js`: Three.js viewer and interface.
-- `assets/1202prdct.glb`: unchanged original model.
-- `assets/viewer.glb`: optimized full-detail rendering asset.
-- `assets/preview.stl`: simplified README preview only.
-- `scripts/optimize-model.mjs`: reproducible primitive consolidation.
+- `assets/*.glb`: original downloadable source models.
+- `assets/models/*.glb`: automatically optimized web rendering assets.
+- `assets/models.json`: automatically generated model catalog and cache versions.
+- `index.html`, `style.css`, `viewer.js`: Three.js viewer and model-selection interface.
+- `scripts/optimize-model.mjs`: batch GLB optimizer and catalog generator.
 
-Three.js 0.172.0 is loaded from jsDelivr. An internet connection is required. Published models can be downloaded by visitors.
+The optimizer preserves mesh hierarchy, vertex positions, normals, indices and multiple materials. Textures, animation and skins are not currently supported. Three.js 0.172.0 is loaded from jsDelivr, so an internet connection is required. Published model files can be downloaded by visitors.
