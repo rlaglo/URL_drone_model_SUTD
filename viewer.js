@@ -17,7 +17,15 @@ scene.add(new THREE.HemisphereLight(0xe7f3ff,0x5c6b78,.6));const key=new THREE.D
 
 let meshes=[],selected=null,center=new THREE.Vector3(),radius=1,ready=false,transition=null,root=null,explosionGroups=[],explosion=0,activeModel=null,loadToken=0;
 const groups={frame:{label:'Frame & supports',color:'#55616e',items:[]},sensors:{label:'Sensors',color:'#408aa9',items:[]},electronics:{label:'Electronics',color:'#237d68',items:[]},motors:{label:'Motors',color:'#353b47',items:[]},rotors:{label:'Rotor discs',color:'#8ab4c7',items:[]}};
-function category(name){if(/^prop/i.test(name))return'rotors';if(/motor/i.test(name))return'motors';if(/MID-360|D435|Livox|sensor|camera|lidar/i.test(name))return'sensors';if(/main_350|cage_plate|support|mount|frame|body|chassis/i.test(name))return'frame';return'electronics';}
+function category(name) {
+  if (/6s/i.test(name)) return 'electronics';
+  if (/landing|guard_prop|livox_cage/i.test(name)) return 'frame';
+  if (/^prop/i.test(name)) return 'rotors';
+  if (/motor/i.test(name)) return 'motors';
+  if (/MID-360|D435|Livox|sensor|camera|lidar/i.test(name)) return 'sensors';
+  if (/main_350|cage_plate|support|mount|frame|body|chassis/i.test(name)) return 'frame';
+  return 'electronics';
+}
 function applyMaterial(m){const original=$('#palette').value==='original',cat=m.userData.category,material=m.material;material.color.set(original?m.userData.original:groups[cat].color);material.metalness=original?.1:cat==='motors'?.6:cat==='frame'?.35:.15;material.roughness=original?.7:cat==='motors'?.32:.5;material.transparent=cat==='rotors'&&!$('#solid-props').checked;material.opacity=material.transparent?.18:1;material.depthWrite=!material.transparent;material.wireframe=$('#wire').checked;material.emissive.set(m===selected?'#125b79':'#000000');material.emissiveIntensity=.5;material.needsUpdate=true;}
 function view(name='perspective',box=null){if(!ready)return;if(!box&&explosion>0)box=new THREE.Box3().setFromObject(root);const target=box?box.getCenter(new THREE.Vector3()):center.clone(),r=box?Math.max(box.getSize(new THREE.Vector3()).length()/2,radius*.025):radius,directions={perspective:[1,.8,1.25],top:[0,1,.0001],front:[0,.05,1],side:[1,.05,0]},dir=new THREE.Vector3(...directions[name]),fov=THREE.MathUtils.degToRad(camera.fov),angle=Math.min(fov,2*Math.atan(Math.tan(fov/2)*camera.aspect)),distance=r/Math.sin(angle/2)*.92;transition={from:camera.position.clone(),to:target.clone().add(dir.normalize().multiplyScalar(distance)),fromTarget:controls.target.clone(),target,start:performance.now()};document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));}
 function choose(m){selected=m;for(const item of meshes)applyMaterial(item);$('#part-name').textContent=m?m.name:'No part selected';$('#parts').value=m?String(meshes.indexOf(m)):'';$('#focus').disabled=$('#hide').disabled=!m;}
